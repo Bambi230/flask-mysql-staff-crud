@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>編輯員工資料</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .required-mark { color: red; }
+        input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+        input[readonly] { background-color: #e9ecef; color: #6c757d; cursor: not-allowed; border: 1px solid #ced4da; }
+        .btn-save { padding: 10px 20px; background-color: #ffc107; color: #212529; font-weight: bold; border: none; cursor: pointer; font-size: 16px; border-radius: 4px; }
+        .btn-save:hover { background-color: #e0a800; }
+        .btn-cancel { margin-left: 12px; color: #007bff; text-decoration: none; font-size: 15px; }
+        .btn-cancel:hover { text-decoration: underline; }
+        .msg-error { background-color: #ffe6e6; color: #cc0000; padding: 10px; border: 1px solid #cc0000; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h2>編輯員工資料</h2>
+
+    <!-- 錯誤訊息顯示區 -->
+    {% if error %}
+        <div class="msg-error">{{ error }}</div>
+    {% endif %}
+
+    <!-- 表單送出至 /staff/edit/<ID> 路由 -->
+    <form action="/staff/edit/{{ form_data.get('ID', '') }}" method="POST">
+        <div class="form-group">
+            <label for="ID">員工編號 (ID)（主鍵不可修改）</label>
+            <input type="text" id="ID" name="ID"
+                   value="{{ form_data.get('ID', '') }}" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="Name">員工姓名 (Name) <span class="required-mark">*</span></label>
+            <input type="text" id="Name" name="Name" maxlength="45"
+                   value="{{ form_data.get('Name', '') }}" placeholder="例如: 王小明">
+        </div>
+
+        <div class="form-group">
+            <label for="DeptId">部門代號 (DeptId) <span class="required-mark">*</span></label>
+            <input type="text" id="DeptId" name="DeptId" maxlength="10"
+                   value="{{ form_data.get('DeptId', '') }}" placeholder="例如: D01">
+        </div>
+
+        <div class="form-group">
+            <label for="Age">年齡 (Age)（選填）</label>
+            <input type="number" id="Age" name="Age"
+                   value="{{ form_data.get('Age') if form_data.get('Age') is not none else '' }}" placeholder="例如: 30">
+        </div>
+
+        <div class="form-group">
+            <label for="Gender">性別 (Gender)（選填）</label>
+            <select id="Gender" name="Gender">
+                <option value="" {% if not form_data.get('Gender') %}selected{% endif %}>-- 請選擇 --</option>
+                <option value="M" {% if form_data.get('Gender') == 'M' %}selected{% endif %}>男 (M)</option>
+                <option value="F" {% if form_data.get('Gender') == 'F' %}selected{% endif %}>女 (F)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Salary">薪資 (Salary)（選填）</label>
+            <input type="number" id="Salary" name="Salary"
+                   value="{{ form_data.get('Salary') if form_data.get('Salary') is not none else '' }}" placeholder="例如: 50000">
+        </div>
+
+        <button type="submit" class="btn-save">儲存修改</button>
+        <a href="/staff" class="btn-cancel">取消並返回列表</a>
+    </form>
+</body>
+</html>
