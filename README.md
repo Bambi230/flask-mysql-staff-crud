@@ -1,6 +1,7 @@
 # Flask + MySQL 員工資料管理系統 (Staff CRUD System)
 
 這是一個基於 **Python Flask** 與 **MySQL** 開發的輕量級員工資料管理系統，支援網頁表單視覺化操作（CRUD：新增、查詢、修改、刪除）以及 RESTful JSON API 接口。
+專案筆記 : https://notebook.google.com/notebook/268241ef-dc34-4bf8-9fbf-919c8b40d8f4
 
 ## ✨ 功能特色
 
